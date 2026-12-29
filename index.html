@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0f6e56">
+<title>Validasi ODP</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon.svg">
+<link rel="apple-touch-icon" href="icon-192.png">
+<style>
+:root{--hijau:#0f6e56;--hijau-muda:#e1f5ee;--merah:#a32d2d;--merah-muda:#fcebeb;--kuning:#854f0b;--kuning-muda:#faeeda;--teks:#1f1f1f;--abu:#666;--garis:#e3e3e3;--latar:#f5f5f2}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--latar);color:var(--teks);font-size:15px}
+header{background:var(--hijau);color:#fff;padding:14px 16px calc(14px) ;position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:8px}
+header h1{font-size:17px;margin:0;font-weight:600}
+header small{display:block;font-size:12px;opacity:.85}
+main{padding:14px;max-width:560px;margin:0 auto}
+.kartu{background:#fff;border:1px solid var(--garis);border-radius:12px;padding:14px;margin-bottom:12px}
+.btn{display:block;width:100%;border:0;border-radius:10px;padding:14px;font-size:16px;font-weight:600;background:var(--hijau);color:#fff;cursor:pointer}
+.btn.sek{background:#fff;color:var(--teks);border:1px solid #ccc}
+.btn:disabled{background:#b9c9c3;color:#fff}
+.btn.kecil{display:inline-block;width:auto;padding:8px 12px;font-size:14px}
+input,textarea{width:100%;padding:12px;font-size:16px;border:1px solid #ccc;border-radius:10px;font-family:inherit}
+label{font-size:13px;color:var(--abu);display:block;margin:0 0 6px}
+.baris{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px;border:1px solid var(--garis);border-radius:10px;margin-bottom:8px;background:#fff}
+.baris b{font-size:15px}
+.baris .ket{font-size:12px;color:var(--abu)}
+.jarak{font-size:13px;color:var(--abu);white-space:nowrap}
+.selesai{opacity:.55}
+.lencana{font-size:12px;padding:3px 8px;border-radius:6px;white-space:nowrap}
+.ok{background:var(--hijau-muda);color:var(--hijau)}
+.bahaya{background:var(--merah-muda);color:var(--merah)}
+.waspada{background:var(--kuning-muda);color:var(--kuning)}
+.progres{height:6px;background:#e5e5e5;border-radius:4px;overflow:hidden;margin:8px 0 2px}
+.progres i{display:block;height:6px;background:var(--hijau)}
+.kamera{position:relative;background:#000;border-radius:12px;overflow:hidden;aspect-ratio:3/4}
+.kamera video,.kamera img{width:100%;height:100%;object-fit:cover;display:block}
+.pesan{padding:10px 12px;border-radius:10px;font-size:14px;margin-bottom:12px}
+.tengah{text-align:center}
+.abu{color:var(--abu);font-size:13px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.sembunyi{display:none!important}
+.info{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--garis);font-size:14px}
+.info:last-child{border:0}
+</style>
+</head>
+<body>
+<header>
+  <div><h1>Validasi ODP</h1><small id="subjudul">Foto ODP di lapangan</small></div>
+  <button id="btnKeluar" class="btn kecil sek sembunyi" style="background:transparent;color:#fff;border-color:rgba(255,255,255,.6)">Keluar</button>
+</header>
+<main>
+  <div id="antrean" class="pesan waspada sembunyi"></div>
+
+  <!-- 1. Masuk -->
+  <section id="layarMasuk" class="sembunyi">
+    <div class="kartu">
+      <label for="inId">ID SF (sama seperti di DJP)</label>
+      <input id="inId" autocomplete="username" autocapitalize="characters" placeholder="Contoh: HAD4323853">
+      <div id="salahMasuk" class="abu" style="color:var(--merah);margin-top:8px" aria-live="polite"></div>
+      <div style="height:12px"></div>
+      <button class="btn" id="btnMasuk">Masuk</button>
+    </div>
+  </section>
+
+  <!-- 2. Tugas -->
+  <section id="layarTugas" class="sembunyi">
+    <div class="kartu">
+      <div style="display:flex;justify-content:space-between;align-items:center"><b id="halo">Halo</b><span id="hitung" class="lencana ok">0/0</span></div>
+      <div class="progres"><i id="batang" style="width:0"></i></div>
+      <div class="abu" id="infoGps">Mencari posisi GPS…</div>
+    </div>
+    <input id="cari" placeholder="Cari nama ODP atau desa" style="margin-bottom:10px">
+    <div id="daftar"></div>
+    <div class="kartu">
+      <label for="inLain">Lewat ODP lain yang tidak ada di DJP hari ini?</label>
+      <div style="display:flex;gap:8px"><input id="inLain" placeholder="ODP-BDU-FA/024" autocapitalize="characters"><button class="btn kecil" id="btnLain">Foto</button></div>
+    </div>
+    <button class="btn sek" id="btnMuat">Muat ulang tugas</button>
+  </section>
+
+  <!-- 3. Kamera -->
+  <section id="layarKamera" class="sembunyi">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+      <b id="kamOdp"></b><button class="btn kecil sek" id="btnBatalKam">Batal</button>
+    </div>
+    <div class="kamera"><video id="video" playsinline muted autoplay></video></div>
+    <div class="baris" style="margin-top:10px"><span id="gpsTeks">Mencari GPS…</span><span id="gpsLencana" class="lencana waspada">Tunggu</span></div>
+    <div class="abu" style="margin-bottom:10px">Foto hanya bisa diambil dari kamera ini. Tombol aktif kalau ketepatan GPS ±30 meter atau lebih baik.</div>
+    <button class="btn" id="btnJepret" disabled>Ambil foto</button>
+  </section>
+
+  <!-- 4. Cek -->
+  <section id="layarCek" class="sembunyi">
+    <b id="cekOdp" style="display:block;margin-bottom:10px"></b>
+    <div class="kamera" style="aspect-ratio:auto"><img id="hasilFoto" alt="Foto ODP yang diambil"></div>
+    <div class="kartu" style="margin-top:10px">
+      <div class="info"><span>Titik GPS</span><span id="cekTitik"></span></div>
+      <div class="info"><span>Ketepatan GPS</span><span id="cekAkurasi"></span></div>
+      <div class="info"><span>Selisih dengan titik di data</span><span id="cekJarak"></span></div>
+    </div>
+    <div id="cekPeringatan" class="pesan bahaya sembunyi"></div>
+    <label for="inCatatan" id="lblCatatan">Catatan (tidak wajib)</label>
+    <textarea id="inCatatan" rows="2" placeholder="Contoh: ODP dipindah ke tiang sebelah"></textarea>
+    <div id="salahCek" style="color:var(--merah);font-size:13px;margin:6px 0" aria-live="polite"></div>
+    <div class="grid2" style="margin-top:8px"><button class="btn sek" id="btnUlang">Foto ulang</button><button class="btn" id="btnKirim">Kirim</button></div>
+  </section>
+
+  <!-- 5. Terkirim -->
+  <section id="layarSelesai" class="sembunyi">
+    <div class="kartu tengah">
+      <div style="font-size:40px;color:var(--hijau)">✓</div>
+      <b id="selesaiJudul" style="font-size:18px">Tercatat</b>
+      <p class="abu" id="selesaiKet">Data masuk ke spreadsheet dan foto tersimpan di Drive.</p>
+    </div>
+    <button class="btn" id="btnLanjut">Lanjut</button>
+    <div style="height:10px"></div>
+    <button class="btn sek" id="btnKeDaftar">Kembali ke daftar tugas</button>
+  </section>
+</main>
+<canvas id="kanvas" class="sembunyi"></canvas>
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
