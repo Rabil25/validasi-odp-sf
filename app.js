@@ -108,13 +108,13 @@ function gambarDaftar() {
     .sort((a, b) => (a.selesai - b.selesai) || ((a.j ?? 1e12) - (b.j ?? 1e12)));
   $('daftar').innerHTML = isi.map(x => `
     <div class="baris ${x.selesai ? 'selesai' : ''}" role="button" tabindex="0" data-odp="${amanHtml(x.odp)}">
-      <div><b>${x.selesai ? '✓ ' : ''}${amanHtml(x.odp)}</b><div class="ket">${amanHtml(x.desa)}${x.kec ? ', ' + amanHtml(x.kec) : ''}</div></div>
+      <div><b>${x.selesai ? '✓ ' : ''}${amanHtml(x.odp)}</b><div class="ket">${amanHtml(x.desa)}${x.kec ? ', ' + amanHtml(x.kec) : ''}</div>${x.oleh ? `<div class="ket">Sudah divalidasi: ${amanHtml(x.oleh)}</div>` : ''}</div>
       <span class="jarak">${x.selesai ? 'Selesai' : teksJarak(x.j)}</span>
     </div>`).join('');
 }
 function pilihOdp(odp, diluarDjp) {
   const t = st.tugas.find(x => x.odp === odp);
-  if (t && t.selesai && !confirm(odp + ' sudah divalidasi. Foto lagi?')) return;
+  if (t && t.selesai && !confirm(`${odp} sudah divalidasi${t.oleh ? ' oleh ' + t.oleh : ''}.\n\nFoto lagi? Kalau kamu sendiri yang memotret hari ini, data lama akan diganti.`)) return;
   st.pilihan = t ? { ...t, diluarDjp: false } : { odp, lat: null, lng: null, diluarDjp: !!diluarDjp };
   bukaKamera();
 }
@@ -184,12 +184,13 @@ async function kirim() {
   const k = buatKiriman();
   $('btnKirim').disabled = true; $('btnKirim').textContent = 'Mengirim…';
   let terkirim = false;
-  try { const r = await panggil(k); if (!r.ok) { $('salahCek').textContent = r.pesan; return; } terkirim = true; }
+  let diganti = false;
+  try { const r = await panggil(k); if (!r.ok) { $('salahCek').textContent = r.pesan; return; } terkirim = true; diganti = !!r.ganti; }
   catch (e) { tambahAntrean(k); }
   finally { $('btnKirim').disabled = false; $('btnKirim').textContent = 'Kirim'; }
   tandaiSelesai(k.odp);
   $('selesaiJudul').textContent = terkirim ? 'Tercatat' : 'Disimpan di HP';
-  $('selesaiKet').textContent = terkirim ? 'Data masuk ke spreadsheet dan foto tersimpan di Drive.' : 'Sinyal sedang tidak ada. Data akan terkirim otomatis saat sinyal kembali. Jangan hapus data browser.';
+  $('selesaiKet').textContent = terkirim ? (diganti ? 'Data hari ini untuk ODP ini sudah diganti dengan foto baru.' : 'Data masuk ke spreadsheet dan foto tersimpan di Drive.') : 'Sinyal sedang tidak ada. Data akan terkirim otomatis saat sinyal kembali. Jangan hapus data browser.';
   const b = berikutnya();
   $('btnLanjut').textContent = b ? `Lanjut ke ${b.odp}${b.j != null ? ' · ' + teksJarak(b.j) : ''}` : 'Semua tugas hari ini selesai';
   $('btnLanjut').disabled = !b; st.berikut = b;
