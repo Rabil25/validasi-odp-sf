@@ -47,12 +47,14 @@ label{font-size:13px;color:var(--abu);display:block;margin:0 0 6px;font-weight:6
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .sembunyi{display:none!important}
 .info{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid rgba(184,151,95,.5);font-size:14px}
+.logo{background:#f3e6c8;border-radius:7px;padding:4px 7px;display:inline-flex;border:1px solid var(--emas)}.logo img{height:22px;display:block}
+.logo-besar{display:block;margin:6px auto 14px;background:#f3e6c8;border-radius:10px;padding:10px 16px;width:max-content;border:1px solid var(--emas)}.logo-besar img{height:44px;display:block}
 .info:last-child{border:0}
 </style>
 </head>
 <body>
 <header>
-  <div><h1>Validasi ODP</h1><small id="subjudul">Foto ODP di lapangan</small></div>
+  <div style="display:flex;align-items:center;gap:10px"><span class="logo"><img src="logo.png" alt="IndiHome by Telkomsel"></span><div><h1>Validasi ODP</h1><small id="subjudul">Foto ODP di lapangan</small></div></div>
   <button id="btnKeluar" class="btn kecil sek sembunyi" style="background:transparent;color:#fff;border-color:rgba(255,255,255,.6)">Keluar</button>
 </header>
 <main>
@@ -60,6 +62,7 @@ label{font-size:13px;color:var(--abu);display:block;margin:0 0 6px;font-weight:6
 
   <!-- 1. Masuk -->
   <section id="layarMasuk" class="sembunyi">
+    <span class="logo-besar"><img src="logo.png" alt="IndiHome by Telkomsel"></span>
     <div class="kartu">
       <label for="inId">ID SF (sama seperti di DJP)</label>
       <input id="inId" autocomplete="username" autocapitalize="characters" placeholder="Contoh: HAD4323853">

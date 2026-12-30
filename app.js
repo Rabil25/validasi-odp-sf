@@ -140,6 +140,7 @@ function tutupKamera() {
   if (st.aliran) st.aliran.getTracks().forEach(t => t.stop());
   st.aliran = null; $('video').srcObject = null;
 }
+const LOGO = new Image(); LOGO.src = 'logo.png';
 function jepret() {
   const v = $('video'), p = st.posisi;
   if (!v.videoWidth || !p) return;
@@ -157,6 +158,12 @@ function jepret() {
     g.fillStyle = akhir ? '#e8c77a' : '#fff';
     g.fillText(t, pad, tinggi - h + pad + i * uk * 1.35);
   });
+  if (LOGO.complete && LOGO.naturalWidth) {   // logo di pojok kanan atas stempel
+    const lh = Math.round(uk * 1.5), lw = Math.round(LOGO.naturalWidth * lh / LOGO.naturalHeight), lp = Math.round(uk * 0.35);
+    const x = lebar - lw - pad - lp * 2, y = tinggi - h + pad;
+    g.fillStyle = '#f3e6c8'; g.fillRect(x, y, lw + lp * 2, lh + lp * 2);
+    g.drawImage(LOGO, x + lp, y + lp, lw, lh);
+  }
   st.foto = c.toDataURL('image/jpeg', 0.72);
   st.fotoPosisi = { ...p, waktu: waktu.toISOString() };
   tutupKamera(); bukaCek();
