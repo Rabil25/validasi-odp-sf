@@ -147,11 +147,16 @@ function jepret() {
   const c = $('kanvas'); c.width = lebar; c.height = tinggi;
   const g = c.getContext('2d'); g.drawImage(v, 0, 0, lebar, tinggi);
   const waktu = new Date(), wStr = waktu.toLocaleString('id-ID', { timeZone: 'Asia/Jakarta', dateStyle: 'medium', timeStyle: 'short' });
-  const baris = [st.pilihan.odp, `${p.lat.toFixed(6)}, ${p.lng.toFixed(6)}  (±${Math.round(p.akurasi)} m)`, `${wStr} · ${st.sf.nama} (${st.sf.id})`];
+  const baris = [st.pilihan.odp, `${p.lat.toFixed(6)}, ${p.lng.toFixed(6)}  (±${Math.round(p.akurasi)} m)`, `${wStr} · ${st.sf.nama} (${st.sf.id})`, 'Validasi ODP · dibuat oleh Rabilrez'];
   const uk = Math.round(lebar / 34), pad = Math.round(uk * 0.6), h = baris.length * uk * 1.35 + pad * 2;
   g.fillStyle = 'rgba(0,0,0,.6)'; g.fillRect(0, tinggi - h, lebar, h);
   g.fillStyle = '#fff'; g.textBaseline = 'top';
-  baris.forEach((t, i) => { g.font = `${i === 0 ? 'bold ' : ''}${uk}px sans-serif`; g.fillText(t, pad, tinggi - h + pad + i * uk * 1.35); });
+  baris.forEach((t, i) => {
+    const akhir = i === baris.length - 1;
+    g.font = `${i === 0 ? 'bold ' : ''}${akhir ? Math.round(uk * 0.8) : uk}px sans-serif`;
+    g.fillStyle = akhir ? '#e8c77a' : '#fff';
+    g.fillText(t, pad, tinggi - h + pad + i * uk * 1.35);
+  });
   st.foto = c.toDataURL('image/jpeg', 0.72);
   st.fotoPosisi = { ...p, waktu: waktu.toISOString() };
   tutupKamera(); bukaCek();
