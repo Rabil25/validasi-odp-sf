@@ -47,8 +47,13 @@ function mulaiGps() {
 function perbaruiGps() {
   const p = st.posisi; if (!p) return;
   const a = Math.round(p.akurasi), siap = a <= BATAS_AKURASI;
-  $('infoGps').textContent = `Posisi kamu: ketepatan GPS ±${a} meter`;
+  const kasar = a > 500;
+  const saran = 'Sepertinya lokasi kamu diatur ke Perkiraan. Ubah ke Presisi: Setelan HP → Aplikasi → Chrome → Izin → Lokasi → nyalakan "Gunakan lokasi akurat".';
+  $('infoGps').textContent = kasar ? `Ketepatan GPS ±${a} meter. ${saran}` : `Posisi kamu: ketepatan GPS ±${a} meter`;
+  $('infoGps').style.color = kasar ? 'var(--merah)' : '';
   $('gpsTeks').textContent = `GPS ±${a} meter`;
+  $('gpsSaran').textContent = kasar ? saran : '';
+  $('gpsSaran').classList.toggle('sembunyi', !kasar);
   $('gpsLencana').textContent = siap ? 'Siap' : 'Belum tepat';
   $('gpsLencana').className = 'lencana ' + (siap ? 'ok' : 'waspada');
   $('btnJepret').disabled = !siap;
